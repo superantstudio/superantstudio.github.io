@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Ant Studio</title>
+<meta name="description" content="Contact Super Ant Studio, makers of Hivefront TD.">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:#1c1c1c;font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1c1c1c;outline-offset:4px}
+header{padding:1.5rem}
+.game{background:none;border:0;padding:.5rem;font-size:1.25rem;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem}
+h1{font-size:clamp(2.2rem,8vw,3.5rem);line-height:1.1;margin:0 0 1rem}
+.game img{display:block;width:min(30rem,100%);height:auto;border-radius:14px;margin:0 auto .75rem}
+.logo{width:150px;height:auto;margin-bottom:1rem}
+main>a{font-size:1.25rem;overflow-wrap:anywhere}
+.social{display:flex;gap:1rem;margin-top:2rem}
+.social a{width:56px;height:56px;display:grid;place-items:center;border-radius:50%}
+.social a:hover{background:#eee}
+.social svg{width:34px;height:34px}
+footer{padding:1.5rem;font-size:1rem}
+dialog{width:min(22rem,calc(100vw - 2rem));border:2px solid #1c1c1c;border-radius:16px;padding:1.5rem;color:inherit;background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 1rem;font-size:1.4rem}
+dialog a{display:block;margin:.6rem 0;padding:.75rem;border:2px solid #1c1c1c;border-radius:10px;font-weight:700;text-decoration:none}
+dialog a:hover{background:#1c1c1c;color:#fff}
+dialog button{margin-top:.5rem;padding:.5rem 1rem;background:none;border:0;text-decoration:underline}
+</style>
+</head>
+<body>
+<header><button class="game" id="open" aria-haspopup="dialog"><img src="hivefront.jpg" width="1232" height="706" alt="">Hivefront TD</button></header>
+<main>
+  <img class="logo" src="logo.png" alt="">
+  <h1>Super Ant Studio</h1>
+  <a href="mailto:superantstudio@gmail.com">superantstudio@gmail.com</a>
+  <div class="social">
+    <a href="https://www.youtube.com/@SuperAntStudio" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg></a>
+    <a href="https://www.instagram.com/super_ant_studio/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a>
+    <a href="https://discord.gg/YEadrqM3em" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-5l-5 4v-4H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg></a>
+  </div>
+</main>
+<footer><a href="privacy.html">Privacy policy</a></footer>
+<dialog id="stores" aria-labelledby="t">
+  <h2 id="t">Get Hivefront TD on</h2>
+  <a href="https://store.steampowered.com/app/4178290/Hivefront_TD/">Steam</a>
+  <a href="https://play.google.com/store/apps/details?id=com.superantstudios.hivefront">Google Play</a>
+  <a href="https://super-ant-studio.itch.io/hivefront-td">itch.io</a>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script>
+const d=document.getElementById('stores');
+document.getElementById('open').onclick=()=>d.showModal();
+d.onclick=e=>{if(e.target===d)d.close()};
+</script>
+</body>
+</html>
